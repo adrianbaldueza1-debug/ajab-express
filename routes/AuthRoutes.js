@@ -17,7 +17,7 @@ const same = (left, right) => crypto.timingSafeEqual(
 
 function setLoginCookie(res, payload) {
   const token = sign({ ...payload, exp: Date.now() + 8 * 60 * 60 * 1000 });
-  res.cookie("ajab_admin", token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 8 * 60 * 60 * 1000 });
+  res.cookie("school_records_admin", token, { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production", maxAge: 8 * 60 * 60 * 1000 });
 }
 
 function hashPassword(password, salt = crypto.randomBytes(16).toString("hex")) {
@@ -67,7 +67,7 @@ router.post("/setup", async (req, res) => {
 });
 
 router.post("/logout", (req, res) => {
-  res.clearCookie("ajab_admin", { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
+  res.clearCookie("school_records_admin", { httpOnly: true, sameSite: "lax", secure: process.env.NODE_ENV === "production" });
   res.json({ message: "Signed out." });
 });
 

@@ -25,7 +25,7 @@ function verify(token) {
 }
 
 function requireAdmin(req, res, next) {
-  const token = req.headers.cookie?.split(";").map((part) => part.trim()).find((part) => part.startsWith("ajab_admin="))?.slice("ajab_admin=".length);
+  const token = req.headers.cookie?.split(";").map((part) => part.trim()).find((part) => part.startsWith("school_records_admin="))?.slice("school_records_admin=".length);
   const user = verify(token);
   if (!user) return res.status(401).json({ message: "Please sign in to continue." });
   req.user = user;

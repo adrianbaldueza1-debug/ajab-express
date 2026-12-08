@@ -1,4 +1,4 @@
-# AJAB Express
+# School Records Portal
 
 Express and MongoDB Atlas school records app for students and teachers.
 
